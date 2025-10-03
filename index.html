@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>мое портфолио - веб-разработчик</title>
+    <style>
+        /* Базовые стили для визуального оформления */
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #34495e;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f9f9;
+        }
+        
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+        }
+        
+        nav {
+            background-color: var(--dark-color);
+            padding: 1rem 0;
+        }
+        
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+        }
+        
+        nav li {
+            margin: 0 1rem;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover {
+            color: var(--secondary-color);
+        }
+        
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        section {
+            margin-bottom: 3rem;
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        h2 {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--secondary-color);
+        }
+        
+        h3 {
+            font-size: 1.5rem;
+            color: var(--dark-color);
+            margin: 1.5rem 0 1rem;
+        }
+        
+        p {
+            margin-bottom: 1rem;
+        }
+        
+        ul, ol {
+            margin-left: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .profile-img {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid var(--secondary-color);
+            margin: 1rem auto;
+            display: block;
+        }
+        
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .skill-card {
+            background-color: var(--light-color);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--secondary-color);
+        }
+        
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+        
+        .project-card {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        } 
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .project-img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+        
+        .project-content {
+            padding: 1.5rem;
+        }
+        
+        .project-links {
+            margin-top: 1rem;
+        }
+        
+        .project-links a {
+            display: inline-block;
+            margin-right: 1rem;
+            color: var(--secondary-color);
+            text-decoration: none;
+            font-weight: bold;
+        }
+        
+        .project-links a:hover {
+            text-decoration: underline;
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+        
+        .contact-item {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+        
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            nav li {
+                margin: 0.5rem 0;
+            }
+            
+            main {
+                padding: 1rem;
+            }
+            
+            section {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Маргарита Эрнестовна</h1>
+        <p>Веб-разработчик и UI/UX дизайнер</p>
+        <img alt="Фотография пользователя" class="vkuiImageBase__img vkuiImageBase__imgObjectFitCover" src="https://sun4-17.userapi.com/s/v1/ig2/7JmBVc0p_ZcnSuGXwOeW2cncXZyylVH3jjWQbOa2_Wrh2ufQByR72aAPvhkb7Ci7N9-Scajf3FXfBLmmCEcoYZux.jpg?quality=95&amp;crop=324,514,1010,1010&amp;as=32x32,48x48,72x72,108x108,160x160,240x240,360x360,480x480,540x540,640x640,720x720&amp;ava=1&amp;u=PdCHrvmd2Vty-KZ7G4kJOML7H6KslbuOzSgULZZjK9E&amp;cs=200x200">
+    </header>
+    
+    <nav>
+        <ul>
+            <li><a href="#about">Обо мне</a></li>
+            <li><a href="#education">Образование</a></li>
+            <li><a href="#hobbies">Хобби</a></li>
+            <li><a href="#contact">Контакты</a></li>
+        </ul>
+    </nav>
+    
+    <main>
+        <section id="about">
+            <h2>Обо мне</h2>
+            <p>Привет! Меня зовут Маргарита, и я обучаюсь в самом лучшем университете ИРНИТУ, моя специальность Таможеное дело, я очень серьёзно отношусь к учёбе и выполняю домашние задание.</p>
+        </section>
+
+        <section id="education">
+            <h2>Образование</h2>
+            
+            <article>
+                <h3>Среднее общее образование</h3>
+                <p>Пивоваровская СОШ "средняя общеобразовательныя школа"</p>
+                <p><time datetime="2006-09">2006</time> - <time datetime="2024-06">2024</time></p>
+            </article>
+            
+        </section>
+        
+        <section id="hobbies">
+            <h2>Хобби и увлечения</h2>
+            <p>В свободное время я увлекаюсь танцами, особенно современными. Также я провожу время с друзьями и помогаю родителям.</p>
+            <p>Люблю путешествовать и изучать новые культуры.</p>
+            <p>Еще одно мое увлечение - компьютерные игры. Я коллекционирую видеоигры с интересным сюжетом.</p>
+        </section>
+        
+        <section id="contact">
+            <h2>Контакты</h2>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <h3>Свяжитесь со мной</h3>
+                    <address>
+                        <p>Email: <a href="mailto:margomargoibraimova@mail.ru">margomargoibraimova@mail.ru</a></p>
+                        <p>Телефон: <a href="tel:+79526380500">+7 (952) 638-05-00</a></p>
+                        <p>Иркутск, Россия</p>
+                    </address>
+                </div>
+                
+                <div class="contact-item">
+                    <h3>Социальные сети</h3>
+                    <ul>
+                        <li><a href="https://github.com/margaritaibraimova699-cloud" target="_blank">GitHub</a></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <footer>
+        <p>&copy; 2025 Маргарита Эрнестовна. Все права защищены.</p>
+    </footer>
+</body>
+</html>
